@@ -12,8 +12,6 @@ import java.util.List;
 
 public class AlunoController {
 
-    private Aluno alunoSelecionado;
-
     @FXML
     private TextField campoNome;
 
@@ -51,6 +49,8 @@ public class AlunoController {
     private TableColumn<Aluno, Integer> colSemestre;
 
     private final AlunoService alunoService = new AlunoService();
+
+    private Aluno alunoSelecionado;
 
     @FXML
     public void initialize() {
@@ -91,129 +91,6 @@ public class AlunoController {
         );
     }
 
-    private void preencherCampos(Aluno aluno) {
-
-        alunoSelecionado = aluno;
-
-        campoNome.setText(aluno.getNome());
-        campoCpf.setText(aluno.getCpf());
-        campoEmail.setText(aluno.getEmail());
-        campoTelefone.setText(aluno.getTelefone());
-        campoCurso.setText(aluno.getCurso());
-        campoSemestre.setText(
-                String.valueOf(aluno.getSemestre())
-        );
-    }
-
-    @FXML
-    private void atualizarAluno() {
-
-        if (alunoSelecionado == null) {
-            mostrarErro(
-                    "Nenhum aluno selecionado",
-                    "Selecione um aluno na tabela para atualizar."
-            );
-            return;
-        }
-
-        try {
-
-            alunoSelecionado.setNome(campoNome.getText());
-            alunoSelecionado.setCpf(campoCpf.getText());
-            alunoSelecionado.setEmail(campoEmail.getText());
-            alunoSelecionado.setTelefone(campoTelefone.getText());
-            alunoSelecionado.setCurso(campoCurso.getText());
-
-            try {
-                alunoSelecionado.setSemestre(
-                        Integer.parseInt(campoSemestre.getText())
-                );
-            } catch (NumberFormatException e) {
-                mostrarErro(
-                        "Dados inválidos",
-                        "O semestre deve ser um número inteiro."
-                );
-                return;
-            }
-
-            alunoService.atualizar(alunoSelecionado);
-
-            mostrarInformacao(
-                    "Sucesso",
-                    "Aluno atualizado com sucesso!"
-            );
-
-            limparCampos();
-            carregarAlunos();
-
-        } catch (IllegalArgumentException e) {
-
-            mostrarErro(
-                    "Dados inválidos",
-                    e.getMessage()
-            );
-
-        } catch (SQLException e) {
-
-            mostrarErro(
-                    "Erro ao atualizar aluno",
-                    e.getMessage()
-            );
-        }
-    }
-
-    @FXML
-    private void excluirAluno() {
-
-        if (alunoSelecionado == null) {
-            mostrarErro(
-                    "Nenhum aluno selecionado",
-                    "Selecione um aluno na tabela para excluir."
-            );
-            return;
-        }
-
-        Alert confirmacao = new Alert(
-                Alert.AlertType.CONFIRMATION
-        );
-
-        confirmacao.setTitle("StageManager");
-        confirmacao.setHeaderText("Excluir aluno");
-        confirmacao.setContentText(
-                "Deseja realmente excluir "
-                        + alunoSelecionado.getNome()
-                        + "?"
-        );
-
-        confirmacao.showAndWait().ifPresent(resposta -> {
-
-            if (resposta == ButtonType.OK) {
-
-                try {
-
-                    alunoService.excluir(
-                            alunoSelecionado.getId()
-                    );
-
-                    mostrarInformacao(
-                            "Sucesso",
-                            "Aluno excluído com sucesso!"
-                    );
-
-                    limparCampos();
-                    carregarAlunos();
-
-                } catch (SQLException e) {
-
-                    mostrarErro(
-                            "Erro ao excluir aluno",
-                            e.getMessage()
-                    );
-                }
-            }
-        });
-    }
-
     private void carregarAlunos() {
 
         try {
@@ -251,10 +128,12 @@ public class AlunoController {
                         Integer.parseInt(campoSemestre.getText())
                 );
             } catch (NumberFormatException e) {
+
                 mostrarErro(
                         "Dados inválidos",
                         "O semestre deve ser um número inteiro."
                 );
+
                 return;
             }
 
@@ -285,6 +164,138 @@ public class AlunoController {
     }
 
     @FXML
+    private void atualizarAluno() {
+
+        if (alunoSelecionado == null) {
+
+            mostrarErro(
+                    "Nenhum aluno selecionado",
+                    "Selecione um aluno na tabela."
+            );
+
+            return;
+        }
+
+        try {
+
+            alunoSelecionado.setNome(campoNome.getText());
+            alunoSelecionado.setCpf(campoCpf.getText());
+            alunoSelecionado.setEmail(campoEmail.getText());
+            alunoSelecionado.setTelefone(campoTelefone.getText());
+            alunoSelecionado.setCurso(campoCurso.getText());
+
+            try {
+
+                alunoSelecionado.setSemestre(
+                        Integer.parseInt(campoSemestre.getText())
+                );
+
+            } catch (NumberFormatException e) {
+
+                mostrarErro(
+                        "Dados inválidos",
+                        "O semestre deve ser um número inteiro."
+                );
+
+                return;
+            }
+
+            alunoService.atualizar(alunoSelecionado);
+
+            mostrarInformacao(
+                    "Sucesso",
+                    "Aluno atualizado com sucesso!"
+            );
+
+            limparCampos();
+            carregarAlunos();
+
+        } catch (IllegalArgumentException e) {
+
+            mostrarErro(
+                    "Dados inválidos",
+                    e.getMessage()
+            );
+
+        } catch (SQLException e) {
+
+            mostrarErro(
+                    "Erro ao atualizar aluno",
+                    e.getMessage()
+            );
+        }
+    }
+
+    @FXML
+    private void excluirAluno() {
+
+        if (alunoSelecionado == null) {
+
+            mostrarErro(
+                    "Nenhum aluno selecionado",
+                    "Selecione um aluno na tabela."
+            );
+
+            return;
+        }
+
+        Alert confirmacao =
+                new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmacao.setTitle("StageManager");
+        confirmacao.setHeaderText("Excluir aluno");
+
+        confirmacao.setContentText(
+                "Deseja realmente excluir "
+                        + alunoSelecionado.getNome()
+                        + "?"
+        );
+
+        confirmacao.showAndWait().ifPresent(resposta -> {
+
+            if (resposta == ButtonType.OK) {
+
+                try {
+
+                    alunoService.excluir(
+                            alunoSelecionado.getId()
+                    );
+
+                    mostrarInformacao(
+                            "Sucesso",
+                            "Aluno excluído com sucesso!"
+                    );
+
+                    limparCampos();
+                    carregarAlunos();
+
+                } catch (SQLException e) {
+
+                    mostrarErro(
+                            "Erro ao excluir aluno",
+                            e.getMessage()
+                    );
+                }
+            }
+        });
+    }
+
+    private void preencherCampos(Aluno aluno) {
+
+        alunoSelecionado = aluno;
+
+        campoNome.setText(aluno.getNome());
+        campoCpf.setText(aluno.getCpf());
+        campoEmail.setText(aluno.getEmail());
+        campoTelefone.setText(aluno.getTelefone());
+        campoCurso.setText(aluno.getCurso());
+
+        campoSemestre.setText(
+                String.valueOf(aluno.getSemestre())
+        );
+    }
+
+    @FXML
     private void limparCampos() {
 
         campoNome.clear();
@@ -303,9 +314,13 @@ public class AlunoController {
         campoNome.requestFocus();
     }
 
-    private void mostrarErro(String titulo, String mensagem) {
+    private void mostrarErro(
+            String titulo,
+            String mensagem
+    ) {
 
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        Alert alert =
+                new Alert(Alert.AlertType.ERROR);
 
         alert.setTitle("StageManager");
         alert.setHeaderText(titulo);
@@ -314,9 +329,13 @@ public class AlunoController {
         alert.showAndWait();
     }
 
-    private void mostrarInformacao(String titulo, String mensagem) {
+    private void mostrarInformacao(
+            String titulo,
+            String mensagem
+    ) {
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        Alert alert =
+                new Alert(Alert.AlertType.INFORMATION);
 
         alert.setTitle("StageManager");
         alert.setHeaderText(titulo);

@@ -68,10 +68,19 @@
             </GridPane>
 
             <HBox spacing="10">
-                <Button text="Salvar" onAction="#salvarAluno"/>
-                <Button text="Atualizar" onAction="#atualizarAluno"/>
-                <Button text="Excluir" onAction="#excluirAluno"/>
-                <Button text="Limpar" onAction="#limparCampos"/>
+
+                <Button text="Salvar"
+                        onAction="#salvarAluno"/>
+
+                <Button text="Atualizar"
+                        onAction="#atualizarAluno"/>
+
+                <Button text="Excluir"
+                        onAction="#excluirAluno"/>
+
+                <Button text="Limpar"
+                        onAction="#limparCampos"/>
+
             </HBox>
 
             <TableView fx:id="tabelaAlunos" prefHeight="300">
