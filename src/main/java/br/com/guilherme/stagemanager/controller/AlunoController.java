@@ -8,6 +8,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.scene.control.TextField;
+
 import java.sql.SQLException;
 import java.util.List;
 
@@ -49,6 +54,12 @@ public class AlunoController {
     @FXML
     private TableColumn<Aluno, Integer> colSemestre;
 
+    @FXML
+    private TextField campoBusca;
+
+    private final ObservableList<Aluno> listaAlunos =
+            FXCollections.observableArrayList();
+
     private final AlunoService alunoService = new AlunoService();
 
     private Aluno alunoSelecionado;
@@ -57,6 +68,9 @@ public class AlunoController {
     public void initialize() {
 
         configurarTabela();
+
+        configurarBusca();
+
         carregarAlunos();
 
         tabelaAlunos.getSelectionModel()
@@ -96,10 +110,8 @@ public class AlunoController {
 
         try {
 
-            List<Aluno> alunos = alunoService.listarTodos();
-
-            tabelaAlunos.setItems(
-                    FXCollections.observableArrayList(alunos)
+            listaAlunos.setAll(
+                    alunoService.listarTodos()
             );
 
         } catch (SQLException e) {
@@ -351,5 +363,49 @@ public class AlunoController {
         alert.setContentText(mensagem);
 
         alert.showAndWait();
+    }
+
+    private void configurarBusca() {
+
+        FilteredList<Aluno> alunosFiltrados =
+                new FilteredList<>(listaAlunos, aluno -> true);
+
+        campoBusca.textProperty().addListener(
+                (observable, valorAntigo, valorNovo) -> {
+
+                    alunosFiltrados.setPredicate(aluno -> {
+
+                        if (valorNovo == null ||
+                                valorNovo.isBlank()) {
+                            return true;
+                        }
+
+                        String busca =
+                                valorNovo.toLowerCase().trim();
+
+                        boolean nome =
+                                aluno.getNome() != null &&
+                                        aluno.getNome()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean cpf =
+                                aluno.getCpf() != null &&
+                                        aluno.getCpf()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean curso =
+                                aluno.getCurso() != null &&
+                                        aluno.getCurso()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        return nome || cpf || curso;
+                    });
+                }
+        );
+
+        tabelaAlunos.setItems(alunosFiltrados);
     }
 }

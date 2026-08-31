@@ -94,6 +94,10 @@
 
             </HBox>
 
+            <TextField fx:id="campoBusca"
+                       promptText="🔎 Buscar por título, empresa ou descrição..."
+                       prefWidth="400"/>
+
             <TableView fx:id="tabelaVagas"
                        prefHeight="320">
 

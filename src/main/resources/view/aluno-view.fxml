@@ -88,6 +88,10 @@
 
             </HBox>
 
+            <TextField fx:id="campoBusca"
+                       promptText="🔎 Buscar por nome, CPF ou curso..."
+                       prefWidth="400"/>
+
             <TableView fx:id="tabelaAlunos" prefHeight="300">
 
                 <columns>

@@ -11,6 +11,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -51,6 +54,12 @@ public class AvaliacaoController {
     @FXML
     private TableColumn<Avaliacao, LocalDate> colData;
 
+    @FXML
+    private TextField campoBusca;
+
+    private final ObservableList<Avaliacao> listaAvaliacoes =
+            FXCollections.observableArrayList();
+
     private final AvaliacaoService avaliacaoService =
             new AvaliacaoService();
 
@@ -64,6 +73,8 @@ public class AvaliacaoController {
 
         configurarTabela();
         carregarEstagios();
+
+        configurarBusca();
         carregarAvaliacoes();
 
         tabelaAvaliacoes.getSelectionModel()
@@ -146,11 +157,8 @@ public class AvaliacaoController {
 
         try {
 
-            List<Avaliacao> avaliacoes =
-                    avaliacaoService.listarTodos();
-
-            tabelaAvaliacoes.setItems(
-                    FXCollections.observableArrayList(avaliacoes)
+            listaAvaliacoes.setAll(
+                    avaliacaoService.listarTodos()
             );
 
         } catch (SQLException e) {
@@ -433,5 +441,86 @@ public class AvaliacaoController {
         alert.setContentText(mensagem);
 
         alert.showAndWait();
+    }
+
+    private void configurarBusca() {
+
+        FilteredList<Avaliacao> avaliacoesFiltradas =
+                new FilteredList<>(
+                        listaAvaliacoes,
+                        avaliacao -> true
+                );
+
+        campoBusca.textProperty().addListener(
+                (observable, valorAntigo, valorNovo) -> {
+
+                    avaliacoesFiltradas.setPredicate(avaliacao -> {
+
+                        if (valorNovo == null ||
+                                valorNovo.isBlank()) {
+                            return true;
+                        }
+
+                        String busca =
+                                valorNovo.toLowerCase().trim();
+
+                        boolean aluno =
+                                avaliacao.getEstagio() != null &&
+                                        avaliacao.getEstagio().getAluno() != null &&
+                                        avaliacao.getEstagio()
+                                                .getAluno()
+                                                .getNome() != null &&
+                                        avaliacao.getEstagio()
+                                                .getAluno()
+                                                .getNome()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean vaga =
+                                avaliacao.getEstagio() != null &&
+                                        avaliacao.getEstagio().getVaga() != null &&
+                                        avaliacao.getEstagio()
+                                                .getVaga()
+                                                .getTitulo() != null &&
+                                        avaliacao.getEstagio()
+                                                .getVaga()
+                                                .getTitulo()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean empresa =
+                                avaliacao.getEstagio() != null &&
+                                        avaliacao.getEstagio().getVaga() != null &&
+                                        avaliacao.getEstagio()
+                                                .getVaga()
+                                                .getEmpresa() != null &&
+                                        avaliacao.getEstagio()
+                                                .getVaga()
+                                                .getEmpresa()
+                                                .getRazaoSocial() != null &&
+                                        avaliacao.getEstagio()
+                                                .getVaga()
+                                                .getEmpresa()
+                                                .getRazaoSocial()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean nota =
+                                avaliacao.getNota() != null &&
+                                        avaliacao.getNota()
+                                                .toString()
+                                                .contains(busca);
+
+                        return aluno ||
+                                vaga ||
+                                empresa ||
+                                nota;
+                    });
+                }
+        );
+
+        tabelaAvaliacoes.setItems(
+                avaliacoesFiltradas
+        );
     }
 }

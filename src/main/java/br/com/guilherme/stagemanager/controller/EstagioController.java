@@ -14,6 +14,9 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import br.com.guilherme.stagemanager.exception.BusinessException;
 
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
@@ -59,6 +62,12 @@ public class EstagioController {
     @FXML
     private TableColumn<Estagio, String> colStatus;
 
+    @FXML
+    private TextField campoBusca;
+
+    private final ObservableList<Estagio> listaEstagios =
+            FXCollections.observableArrayList();
+
     private final EstagioService estagioService = new EstagioService();
     private final AlunoService alunoService = new AlunoService();
     private final VagaService vagaService = new VagaService();
@@ -72,6 +81,8 @@ public class EstagioController {
         carregarStatus();
         carregarAlunos();
         carregarVagas();
+
+        configurarBusca();
         carregarEstagios();
 
         tabelaEstagios.getSelectionModel()
@@ -187,11 +198,8 @@ public class EstagioController {
 
         try {
 
-            List<Estagio> estagios =
-                    estagioService.listarTodos();
-
-            tabelaEstagios.setItems(
-                    FXCollections.observableArrayList(estagios)
+            listaEstagios.setAll(
+                    estagioService.listarTodos()
             );
 
         } catch (SQLException e) {
@@ -476,5 +484,73 @@ public class EstagioController {
         alert.setContentText(mensagem);
 
         alert.showAndWait();
+    }
+
+    private void configurarBusca() {
+
+        FilteredList<Estagio> estagiosFiltrados =
+                new FilteredList<>(
+                        listaEstagios,
+                        estagio -> true
+                );
+
+        campoBusca.textProperty().addListener(
+                (observable, valorAntigo, valorNovo) -> {
+
+                    estagiosFiltrados.setPredicate(estagio -> {
+
+                        if (valorNovo == null ||
+                                valorNovo.isBlank()) {
+                            return true;
+                        }
+
+                        String busca =
+                                valorNovo.toLowerCase().trim();
+
+                        boolean aluno =
+                                estagio.getAluno() != null &&
+                                        estagio.getAluno().getNome() != null &&
+                                        estagio.getAluno()
+                                                .getNome()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean vaga =
+                                estagio.getVaga() != null &&
+                                        estagio.getVaga().getTitulo() != null &&
+                                        estagio.getVaga()
+                                                .getTitulo()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean empresa =
+                                estagio.getVaga() != null &&
+                                        estagio.getVaga().getEmpresa() != null &&
+                                        estagio.getVaga()
+                                                .getEmpresa()
+                                                .getRazaoSocial() != null &&
+                                        estagio.getVaga()
+                                                .getEmpresa()
+                                                .getRazaoSocial()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean status =
+                                estagio.getStatus() != null &&
+                                        estagio.getStatus()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        return aluno ||
+                                vaga ||
+                                empresa ||
+                                status;
+                    });
+                }
+        );
+
+        tabelaEstagios.setItems(
+                estagiosFiltrados
+        );
     }
 }

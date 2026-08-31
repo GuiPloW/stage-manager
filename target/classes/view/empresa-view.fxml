@@ -92,6 +92,10 @@
 
             </HBox>
 
+            <TextField fx:id="campoBusca"
+                       promptText="🔎 Buscar por razão social, CNPJ ou e-mail..."
+                       prefWidth="400"/>
+
             <TableView fx:id="tabelaEmpresas"
                        prefHeight="320">
 

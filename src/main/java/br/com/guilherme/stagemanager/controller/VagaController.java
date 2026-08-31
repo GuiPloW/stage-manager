@@ -11,6 +11,10 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import br.com.guilherme.stagemanager.exception.BusinessException;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.List;
@@ -50,6 +54,12 @@ public class VagaController {
     @FXML
     private TableColumn<Vaga, Integer> colCargaHoraria;
 
+    @FXML
+    private TextField campoBusca;
+
+    private final ObservableList<Vaga> listaVagas =
+            FXCollections.observableArrayList();
+
     private final VagaService vagaService = new VagaService();
     private final EmpresaService empresaService = new EmpresaService();
 
@@ -60,6 +70,8 @@ public class VagaController {
 
         configurarTabela();
         carregarEmpresas();
+
+        configurarBusca();
         carregarVagas();
 
         tabelaVagas.getSelectionModel()
@@ -123,11 +135,8 @@ public class VagaController {
 
         try {
 
-            List<Vaga> vagas =
-                    vagaService.listarTodos();
-
-            tabelaVagas.setItems(
-                    FXCollections.observableArrayList(vagas)
+            listaVagas.setAll(
+                    vagaService.listarTodos()
             );
 
         } catch (SQLException e) {
@@ -431,5 +440,54 @@ public class VagaController {
         alert.setContentText(mensagem);
 
         alert.showAndWait();
+    }
+
+    private void configurarBusca() {
+
+        FilteredList<Vaga> vagasFiltradas =
+                new FilteredList<>(
+                        listaVagas,
+                        vaga -> true
+                );
+
+        campoBusca.textProperty().addListener(
+                (observable, valorAntigo, valorNovo) -> {
+
+                    vagasFiltradas.setPredicate(vaga -> {
+
+                        if (valorNovo == null ||
+                                valorNovo.isBlank()) {
+                            return true;
+                        }
+
+                        String busca =
+                                valorNovo.toLowerCase().trim();
+
+                        boolean titulo =
+                                vaga.getTitulo() != null &&
+                                        vaga.getTitulo()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean descricao =
+                                vaga.getDescricao() != null &&
+                                        vaga.getDescricao()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean empresa =
+                                vaga.getEmpresa() != null &&
+                                        vaga.getEmpresa().getRazaoSocial() != null &&
+                                        vaga.getEmpresa()
+                                                .getRazaoSocial()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        return titulo || descricao || empresa;
+                    });
+                }
+        );
+
+        tabelaVagas.setItems(vagasFiltradas);
     }
 }

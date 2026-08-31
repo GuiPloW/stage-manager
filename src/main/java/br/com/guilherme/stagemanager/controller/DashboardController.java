@@ -51,6 +51,10 @@ public class DashboardController {
     @FXML
     public void initialize() {
 
+        tabelaEstagiosRecentes.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
         configurarTabela();
         carregarIndicadores();
         carregarEstagiosRecentes();

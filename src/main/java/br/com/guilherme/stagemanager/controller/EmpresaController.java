@@ -8,6 +8,11 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import br.com.guilherme.stagemanager.exception.BusinessException;
 
+import javafx.scene.control.TextField;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+
 import java.sql.SQLException;
 import java.util.List;
 
@@ -46,6 +51,12 @@ public class EmpresaController {
     @FXML
     private TableColumn<Empresa, String> colTelefone;
 
+    @FXML
+    private TextField campoBusca;
+
+    private final ObservableList<Empresa> listaEmpresas =
+            FXCollections.observableArrayList();
+
     private final EmpresaService empresaService =
             new EmpresaService();
 
@@ -55,6 +66,7 @@ public class EmpresaController {
     public void initialize() {
 
         configurarTabela();
+        configurarBusca();
         carregarEmpresas();
 
         tabelaEmpresas.getSelectionModel()
@@ -94,11 +106,8 @@ public class EmpresaController {
 
         try {
 
-            List<Empresa> empresas =
-                    empresaService.listarTodos();
-
-            tabelaEmpresas.setItems(
-                    FXCollections.observableArrayList(empresas)
+            listaEmpresas.setAll(
+                    empresaService.listarTodos()
             );
 
         } catch (SQLException e) {
@@ -366,5 +375,52 @@ public class EmpresaController {
         alert.setContentText(mensagem);
 
         alert.showAndWait();
+    }
+
+    private void configurarBusca() {
+
+        FilteredList<Empresa> empresasFiltradas =
+                new FilteredList<>(
+                        listaEmpresas,
+                        empresa -> true
+                );
+
+        campoBusca.textProperty().addListener(
+                (observable, valorAntigo, valorNovo) -> {
+
+                    empresasFiltradas.setPredicate(empresa -> {
+
+                        if (valorNovo == null ||
+                                valorNovo.isBlank()) {
+                            return true;
+                        }
+
+                        String busca =
+                                valorNovo.toLowerCase().trim();
+
+                        boolean razaoSocial =
+                                empresa.getRazaoSocial() != null &&
+                                        empresa.getRazaoSocial()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean cnpj =
+                                empresa.getCnpj() != null &&
+                                        empresa.getCnpj()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        boolean email =
+                                empresa.getEmail() != null &&
+                                        empresa.getEmail()
+                                                .toLowerCase()
+                                                .contains(busca);
+
+                        return razaoSocial || cnpj || email;
+                    });
+                }
+        );
+
+        tabelaEmpresas.setItems(empresasFiltradas);
     }
 }

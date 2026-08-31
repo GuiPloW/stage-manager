@@ -33,7 +33,7 @@
               vgap="20">
 
         <VBox styleClass="card"
-              prefWidth="180">
+              prefWidth="190">
 
             <Label text="🎓  Alunos"
                    styleClass="card-title"/>
@@ -48,7 +48,7 @@
         </VBox>
 
         <VBox styleClass="card"
-              prefWidth="180">
+              prefWidth="190">
 
             <Label text="🏢  Empresas"
                    styleClass="card-title"/>
@@ -63,7 +63,7 @@
         </VBox>
 
         <VBox styleClass="card"
-              prefWidth="180">
+              prefWidth="190">
 
             <Label text="💼  Vagas disponíveis"
                    styleClass="card-title"/>
@@ -78,7 +78,7 @@
         </VBox>
 
         <VBox styleClass="card"
-              prefWidth="180">
+              prefWidth="190">
 
             <Label text="📋  Estágios ativos"
                    styleClass="card-title"/>
@@ -93,7 +93,7 @@
         </VBox>
 
         <VBox styleClass="card"
-              prefWidth="180">
+              prefWidth="190">
 
             <Label text="⭐  Média das avaliações"
                    styleClass="card-title"/>
@@ -123,20 +123,16 @@
             <columns>
 
                 <TableColumn fx:id="colAluno"
-                             text="Aluno"
-                             prefWidth="180"/>
+                             text="Aluno"/>
 
                 <TableColumn fx:id="colEmpresa"
-                             text="Empresa"
-                             prefWidth="200"/>
+                             text="Empresa"/>
 
                 <TableColumn fx:id="colVaga"
-                             text="Vaga"
-                             prefWidth="220"/>
+                             text="Vaga"/>
 
                 <TableColumn fx:id="colStatus"
-                             text="Status"
-                             prefWidth="120"/>
+                             text="Status"/>
 
             </columns>
 
