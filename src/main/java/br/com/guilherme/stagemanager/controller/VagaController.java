@@ -9,6 +9,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -279,6 +280,13 @@ public class VagaController {
 
                             limparCampos();
                             carregarVagas();
+
+                        } catch (BusinessException e) {
+
+                            mostrarErro(
+                                    "Não foi possível excluir",
+                                    e.getMessage()
+                            );
 
                         } catch (SQLException e) {
 

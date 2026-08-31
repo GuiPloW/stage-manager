@@ -2,6 +2,7 @@ package br.com.guilherme.stagemanager.service;
 
 import br.com.guilherme.stagemanager.dao.EmpresaDAO;
 import br.com.guilherme.stagemanager.model.Empresa;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -18,7 +19,21 @@ public class EmpresaService {
 
         validarEmpresa(empresa);
 
-        return empresaDAO.salvar(empresa);
+        try {
+            return empresaDAO.salvar(empresa);
+
+        } catch (SQLException e) {
+
+            String mensagem = e.getMessage();
+
+            if (mensagem != null && mensagem.contains("empresa_cnpj_key")) {
+                throw new BusinessException(
+                        "Já existe uma empresa cadastrada com este CNPJ."
+                );
+            }
+
+            throw e;
+        }
     }
 
     public List<Empresa> listarTodos() throws SQLException {
@@ -53,7 +68,21 @@ public class EmpresaService {
             throw new IllegalArgumentException("ID inválido.");
         }
 
-        empresaDAO.excluir(id);
+        try {
+            empresaDAO.excluir(id);
+
+        } catch (SQLException e) {
+
+            String mensagem = e.getMessage();
+
+            if (mensagem != null && mensagem.contains("fk_vaga_empresa")) {
+                throw new BusinessException(
+                        "Não é possível excluir esta empresa porque existem vagas vinculadas a ela."
+                );
+            }
+
+            throw e;
+        }
     }
 
     private void validarEmpresa(Empresa empresa) {

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="br.com.guilherme.stagemanager.controller.DashboardController"
+      spacing="25"
+      styleClass="content">
+
+    <padding>
+        <Insets top="30"
+                right="35"
+                bottom="30"
+                left="35"/>
+    </padding>
+
+    <VBox spacing="5">
+
+        <Label text="Dashboard"
+               styleClass="page-title"/>
+
+        <Label text="Visão geral do StageManager"
+               styleClass="page-subtitle"/>
+
+    </VBox>
+
+    <FlowPane hgap="20"
+              vgap="20">
+
+        <VBox styleClass="card"
+              prefWidth="180">
+
+            <Label text="🎓  Alunos"
+                   styleClass="card-title"/>
+
+            <Label fx:id="totalAlunos"
+                   text="0"
+                   styleClass="card-value"/>
+
+            <Label text="cadastrados"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+        <VBox styleClass="card"
+              prefWidth="180">
+
+            <Label text="🏢  Empresas"
+                   styleClass="card-title"/>
+
+            <Label fx:id="totalEmpresas"
+                   text="0"
+                   styleClass="card-value"/>
+
+            <Label text="cadastradas"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+        <VBox styleClass="card"
+              prefWidth="180">
+
+            <Label text="💼  Vagas disponíveis"
+                   styleClass="card-title"/>
+
+            <Label fx:id="vagasDisponiveis"
+                   text="0"
+                   styleClass="card-value"/>
+
+            <Label text="disponíveis"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+        <VBox styleClass="card"
+              prefWidth="180">
+
+            <Label text="📋  Estágios ativos"
+                   styleClass="card-title"/>
+
+            <Label fx:id="estagiosAtivos"
+                   text="0"
+                   styleClass="card-value"/>
+
+            <Label text="em andamento"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+        <VBox styleClass="card"
+              prefWidth="180">
+
+            <Label text="⭐  Média das avaliações"
+                   styleClass="card-title"/>
+
+            <Label fx:id="mediaAvaliacoes"
+                   text="0.0"
+                   styleClass="card-value"/>
+
+            <Label text="de 10 pontos"
+                   styleClass="page-subtitle"/>
+
+        </VBox>
+
+    </FlowPane>
+
+    <VBox spacing="10">
+
+        <Label text="Estágios recentes"
+               styleClass="page-title"/>
+
+        <Label text="Últimos estágios cadastrados no sistema."
+               styleClass="page-subtitle"/>
+
+        <TableView fx:id="tabelaEstagiosRecentes"
+                   prefHeight="250">
+
+            <columns>
+
+                <TableColumn fx:id="colAluno"
+                             text="Aluno"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colEmpresa"
+                             text="Empresa"
+                             prefWidth="200"/>
+
+                <TableColumn fx:id="colVaga"
+                             text="Vaga"
+                             prefWidth="220"/>
+
+                <TableColumn fx:id="colStatus"
+                             text="Status"
+                             prefWidth="120"/>
+
+            </columns>
+
+        </TableView>
+
+    </VBox>
+
+</VBox>

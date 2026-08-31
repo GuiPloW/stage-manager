@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.com.guilherme.stagemanager.controller.AvaliacaoController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Gestão de Avaliações"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Registre avaliações referentes aos estágios cadastrados."/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Estágio:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="comboEstagio"
+                          promptText="Selecione um estágio"
+                          prefWidth="350"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Nota:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoNota"
+                           promptText="Ex: 8.5"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Data:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="campoDataAvaliacao"
+                            GridPane.rowIndex="2"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Observação:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextArea fx:id="campoObservacao"
+                          promptText="Observações sobre o desempenho do estágio"
+                          prefRowCount="4"
+                          prefWidth="350"
+                          GridPane.rowIndex="3"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="10">
+
+                <Button text="Salvar"
+                        onAction="#salvarAvaliacao"/>
+
+                <Button text="Atualizar"
+                        onAction="#atualizarAvaliacao"/>
+
+                <Button text="Excluir"
+                        onAction="#excluirAvaliacao"/>
+
+                <Button text="Limpar"
+                        onAction="#limparCampos"/>
+
+            </HBox>
+
+            <TableView fx:id="tabelaAvaliacoes"
+                       prefHeight="340">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="50"/>
+
+                    <TableColumn fx:id="colAluno"
+                                 text="Aluno"
+                                 prefWidth="170"/>
+
+                    <TableColumn fx:id="colVaga"
+                                 text="Vaga"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colEmpresa"
+                                 text="Empresa"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colNota"
+                                 text="Nota"
+                                 prefWidth="80"/>
+
+                    <TableColumn fx:id="colData"
+                                 text="Data"
+                                 prefWidth="100"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

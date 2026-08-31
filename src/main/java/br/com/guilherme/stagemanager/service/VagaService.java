@@ -2,6 +2,7 @@ package br.com.guilherme.stagemanager.service;
 
 import br.com.guilherme.stagemanager.dao.VagaDAO;
 import br.com.guilherme.stagemanager.model.Vaga;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -45,7 +46,21 @@ public class VagaService {
             throw new IllegalArgumentException("ID inválido.");
         }
 
-        vagaDAO.excluir(id);
+        try {
+            vagaDAO.excluir(id);
+
+        } catch (SQLException e) {
+
+            String mensagem = e.getMessage();
+
+            if (mensagem != null && mensagem.contains("fk_estagio_vaga")) {
+                throw new BusinessException(
+                        "Não é possível excluir esta vaga porque existem estágios vinculados a ela."
+                );
+            }
+
+            throw e;
+        }
     }
 
     private void validarVaga(Vaga vaga) {

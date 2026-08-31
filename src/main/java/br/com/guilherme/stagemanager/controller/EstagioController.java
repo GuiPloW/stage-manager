@@ -12,6 +12,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -343,6 +344,13 @@ public class EstagioController {
 
                             limparCampos();
                             carregarEstagios();
+
+                        } catch (BusinessException e) {
+
+                            mostrarErro(
+                                    "Não foi possível excluir",
+                                    e.getMessage()
+                            );
 
                         } catch (SQLException e) {
 

@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -153,6 +154,13 @@ public class EmpresaController {
                     e.getMessage()
             );
 
+        } catch (BusinessException e) {
+
+            mostrarErro(
+                    "Não foi possível cadastrar",
+                    e.getMessage()
+            );
+
         } catch (SQLException e) {
 
             mostrarErro(
@@ -268,6 +276,13 @@ public class EmpresaController {
 
                             limparCampos();
                             carregarEmpresas();
+
+                        } catch (BusinessException e) {
+
+                            mostrarErro(
+                                    "Não foi possível excluir",
+                                    e.getMessage()
+                            );
 
                         } catch (SQLException e) {
 

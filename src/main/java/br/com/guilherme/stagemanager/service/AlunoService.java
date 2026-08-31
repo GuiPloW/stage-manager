@@ -2,6 +2,7 @@ package br.com.guilherme.stagemanager.service;
 
 import br.com.guilherme.stagemanager.dao.AlunoDAO;
 import br.com.guilherme.stagemanager.model.Aluno;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -18,7 +19,27 @@ public class AlunoService {
 
         validarAluno(aluno);
 
-        return alunoDAO.salvar(aluno);
+        try {
+            return alunoDAO.salvar(aluno);
+
+        } catch (SQLException e) {
+
+            String mensagem = e.getMessage();
+
+            if (mensagem != null && mensagem.contains("aluno_cpf_key")) {
+                throw new BusinessException(
+                        "Já existe um aluno cadastrado com este CPF."
+                );
+            }
+
+            if (mensagem != null && mensagem.contains("aluno_email_key")) {
+                throw new BusinessException(
+                        "Já existe um aluno cadastrado com este e-mail."
+                );
+            }
+
+            throw e;
+        }
     }
 
     public List<Aluno> listarTodos() throws SQLException {
@@ -53,7 +74,21 @@ public class AlunoService {
             throw new IllegalArgumentException("ID inválido.");
         }
 
-        alunoDAO.excluir(id);
+        try {
+            alunoDAO.excluir(id);
+
+        } catch (SQLException e) {
+
+            String mensagem = e.getMessage();
+
+            if (mensagem != null && mensagem.contains("fk_estagio_aluno")) {
+                throw new BusinessException(
+                        "Não é possível excluir este aluno porque existem estágios vinculados a ele."
+                );
+            }
+
+            throw e;
+        }
     }
 
     private void validarAluno(Aluno aluno) {

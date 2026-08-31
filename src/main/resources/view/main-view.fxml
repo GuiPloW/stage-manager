@@ -11,45 +11,48 @@
     <left>
         <VBox prefWidth="210"
               spacing="10"
-              style="-fx-background-color: #1f2937;">
+              styleClass="sidebar">
 
             <padding>
                 <Insets top="25" right="15" bottom="25" left="15"/>
             </padding>
 
             <Label text="StageManager"
-                   style="-fx-text-fill: white;
-                          -fx-font-size: 22px;
-                          -fx-font-weight: bold;"/>
+                   styleClass="logo"/>
 
             <Label text="Gestão de Estágios"
-                   style="-fx-text-fill: #9ca3af;
-                          -fx-font-size: 13px;"/>
+                   styleClass="logo-subtitle"/>
 
             <Separator/>
 
             <Button text="🏠  Início"
                     maxWidth="Infinity"
+                    styleClass="sidebar-button"
                     onAction="#abrirInicio"/>
 
             <Button text="🎓  Alunos"
                     maxWidth="Infinity"
+                    styleClass="sidebar-button"
                     onAction="#abrirAlunos"/>
 
             <Button text="🏢  Empresas"
                     maxWidth="Infinity"
+                    styleClass="sidebar-button"
                     onAction="#abrirEmpresas"/>
 
             <Button text="💼  Vagas"
                     maxWidth="Infinity"
+                    styleClass="sidebar-button"
                     onAction="#abrirVagas"/>
 
             <Button text="📋  Estágios"
                     maxWidth="Infinity"
+                    styleClass="sidebar-button"
                     onAction="#abrirEstagios"/>
 
-            <Button text="⭐  Avaliações"
+            <Button text="☆  Avaliações"
                     maxWidth="Infinity"
+                    styleClass="sidebar-button"
                     onAction="#abrirAvaliacoes"/>
 
         </VBox>
@@ -57,19 +60,19 @@
 
     <center>
         <StackPane fx:id="conteudoPrincipal"
-                   style="-fx-background-color: #f3f4f6;">
+                   styleClass="content">
 
             <VBox alignment="CENTER"
                   spacing="10">
 
                 <Label text="StageManager"
-                       style="-fx-font-size: 32px;
-                              -fx-font-weight: bold;"/>
+                       styleClass="page-title"/>
 
                 <Label text="Sistema de Gestão de Estágios"
-                       style="-fx-font-size: 16px;"/>
+                       styleClass="page-subtitle"/>
 
-                <Label text="Selecione uma opção no menu lateral."/>
+                <Label text="Selecione uma opção no menu lateral."
+                       styleClass="page-subtitle"/>
 
             </VBox>
 

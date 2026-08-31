@@ -1,5 +1,6 @@
 package br.com.guilherme.stagemanager.controller;
 
+import br.com.guilherme.stagemanager.exception.BusinessException;
 import br.com.guilherme.stagemanager.model.Aluno;
 import br.com.guilherme.stagemanager.service.AlunoService;
 import javafx.collections.FXCollections;
@@ -127,12 +128,13 @@ public class AlunoController {
                 aluno.setSemestre(
                         Integer.parseInt(campoSemestre.getText())
                 );
-            } catch (NumberFormatException e) {
+            } catch (BusinessException e) {
 
                 mostrarErro(
-                        "Dados inválidos",
-                        "O semestre deve ser um número inteiro."
+                        "Não foi possível cadastrar",
+                        e.getMessage()
                 );
+
 
                 return;
             }
@@ -268,6 +270,13 @@ public class AlunoController {
 
                     limparCampos();
                     carregarAlunos();
+
+                } catch (BusinessException e) {
+
+                    mostrarErro(
+                            "Não foi possível excluir",
+                            e.getMessage()
+                    );
 
                 } catch (SQLException e) {
 

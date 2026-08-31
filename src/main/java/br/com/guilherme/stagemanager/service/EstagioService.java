@@ -2,6 +2,7 @@ package br.com.guilherme.stagemanager.service;
 
 import br.com.guilherme.stagemanager.dao.EstagioDAO;
 import br.com.guilherme.stagemanager.model.Estagio;
+import br.com.guilherme.stagemanager.exception.BusinessException;
 
 import java.sql.SQLException;
 import java.util.List;
@@ -41,12 +42,24 @@ public class EstagioService {
     public void excluir(Long id) throws SQLException {
 
         if (id == null || id <= 0) {
-            throw new IllegalArgumentException(
-                    "ID inválido."
-            );
+            throw new IllegalArgumentException("ID inválido.");
         }
 
-        estagioDAO.excluir(id);
+        try {
+            estagioDAO.excluir(id);
+
+        } catch (SQLException e) {
+
+            String mensagem = e.getMessage();
+
+            if (mensagem != null && mensagem.contains("fk_avaliacao_estagio")) {
+                throw new BusinessException(
+                        "Não é possível excluir este estágio porque existem avaliações vinculadas a ele."
+                );
+            }
+
+            throw e;
+        }
     }
 
     private void validarEstagio(Estagio estagio) {

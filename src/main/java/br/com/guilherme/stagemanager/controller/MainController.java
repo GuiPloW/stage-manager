@@ -4,9 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
@@ -17,35 +15,12 @@ public class MainController {
 
     @FXML
     private void abrirInicio() {
+        carregarTela("/view/dashboard-view.fxml");
+    }
 
-        VBox inicio = new VBox(10);
-
-        inicio.setStyle(
-                "-fx-alignment: center;"
-        );
-
-        Label titulo = new Label("StageManager");
-
-        titulo.setStyle(
-                "-fx-font-size: 32px;" +
-                        "-fx-font-weight: bold;"
-        );
-
-        Label subtitulo =
-                new Label("Sistema de Gestão de Estágios");
-
-        Label mensagem =
-                new Label("Selecione uma opção no menu lateral.");
-
-        inicio.getChildren().addAll(
-                titulo,
-                subtitulo,
-                mensagem
-        );
-
-        conteudoPrincipal
-                .getChildren()
-                .setAll(inicio);
+    @FXML
+    public void initialize() {
+        abrirInicio();
     }
 
     @FXML
@@ -70,7 +45,7 @@ public class MainController {
 
     @FXML
     private void abrirAvaliacoes() {
-        mostrarEmDesenvolvimento("Avaliações");
+        carregarTela("/view/avaliacao-view.fxml");
     }
 
     private void carregarTela(String caminho) {

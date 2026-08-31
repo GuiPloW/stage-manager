@@ -27,6 +27,10 @@ public class Main extends Application {
                         700
                 );
 
+        scene.getStylesheets().add(
+                Main.class.getResource("/css/style.css").toExternalForm()
+        );
+
         stage.setTitle("StageManager");
         stage.setScene(scene);
 
