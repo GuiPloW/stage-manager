@@ -85,6 +85,14 @@ public class EstagioController {
         configurarBusca();
         carregarEstagios();
 
+        tabelaEstagios.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+        tabelaEstagios.setPlaceholder(
+                new Label("Nenhum estágio cadastrado.")
+        );
+
         tabelaEstagios.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, antigo, selecionado) -> {
@@ -141,6 +149,39 @@ public class EstagioController {
         colStatus.setCellValueFactory(
                 new PropertyValueFactory<>("status")
         );
+
+        colStatus.setCellFactory(column -> new TableCell<Estagio, String>() {
+
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+
+                getStyleClass().removeAll(
+                        "status-ativo",
+                        "status-finalizado",
+                        "status-cancelado"
+                );
+
+                if (empty || status == null) {
+                    setText(null);
+                    return;
+                }
+
+                setText(status);
+
+                switch (status) {
+
+                    case "ATIVO" ->
+                            getStyleClass().add("status-ativo");
+
+                    case "FINALIZADO" ->
+                            getStyleClass().add("status-finalizado");
+
+                    case "CANCELADO" ->
+                            getStyleClass().add("status-cancelado");
+                }
+            }
+        });
     }
 
     private void carregarStatus() {

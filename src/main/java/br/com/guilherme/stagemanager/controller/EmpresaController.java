@@ -69,6 +69,14 @@ public class EmpresaController {
         configurarBusca();
         carregarEmpresas();
 
+        tabelaEmpresas.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+        tabelaEmpresas.setPlaceholder(
+                new Label("Nenhuma empresa cadastrada.")
+        );
+
         tabelaEmpresas.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, antigo, selecionado) -> {

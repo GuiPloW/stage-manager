@@ -73,6 +73,14 @@ public class AlunoController {
 
         carregarAlunos();
 
+        tabelaAlunos.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+        tabelaAlunos.setPlaceholder(
+                new Label("Nenhum aluno cadastrado.")
+        );
+
         tabelaAlunos.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, antigo, selecionado) -> {

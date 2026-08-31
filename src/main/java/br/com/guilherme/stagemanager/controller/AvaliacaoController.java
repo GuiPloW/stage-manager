@@ -77,6 +77,14 @@ public class AvaliacaoController {
         configurarBusca();
         carregarAvaliacoes();
 
+        tabelaAvaliacoes.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+        tabelaAvaliacoes.setPlaceholder(
+                new Label("Nenhuma avaliação cadastrada.")
+        );
+
         tabelaAvaliacoes.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, antigo, selecionado) -> {

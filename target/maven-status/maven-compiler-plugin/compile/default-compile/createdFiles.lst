@@ -1,10 +1,12 @@
 br\com\guilherme\stagemanager\dao\EstagioDAO.class
 br\com\guilherme\stagemanager\service\VagaService.class
+br\com\guilherme\stagemanager\controller\EstagioController$1.class
 br\com\guilherme\stagemanager\controller\MainController.class
 br\com\guilherme\stagemanager\controller\AvaliacaoController.class
 br\com\guilherme\stagemanager\service\EstagioService.class
 br\com\guilherme\stagemanager\controller\AlunoController.class
 br\com\guilherme\stagemanager\controller\DashboardController.class
+br\com\guilherme\stagemanager\controller\DashboardController$1.class
 br\com\guilherme\stagemanager\service\EmpresaService.class
 br\com\guilherme\stagemanager\service\AlunoService.class
 br\com\guilherme\stagemanager\model\EstagioResumo.class

@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 
+import javafx.scene.control.TableCell;
 import br.com.guilherme.stagemanager.model.EstagioResumo;
 import javafx.collections.FXCollections;
 import javafx.scene.control.TableColumn;
@@ -126,6 +127,39 @@ public class DashboardController {
         colStatus.setCellValueFactory(
                 new PropertyValueFactory<>("status")
         );
+
+        colStatus.setCellFactory(column -> new TableCell<EstagioResumo, String>() {
+
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+
+                getStyleClass().removeAll(
+                        "status-ativo",
+                        "status-finalizado",
+                        "status-cancelado"
+                );
+
+                if (empty || status == null) {
+                    setText(null);
+                    return;
+                }
+
+                setText(status);
+
+                switch (status) {
+
+                    case "ATIVO" ->
+                            getStyleClass().add("status-ativo");
+
+                    case "FINALIZADO" ->
+                            getStyleClass().add("status-finalizado");
+
+                    case "CANCELADO" ->
+                            getStyleClass().add("status-cancelado");
+                }
+            }
+        });
     }
 
     private void carregarEstagiosRecentes() {

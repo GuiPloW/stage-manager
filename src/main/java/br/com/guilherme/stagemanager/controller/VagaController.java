@@ -74,6 +74,14 @@ public class VagaController {
         configurarBusca();
         carregarVagas();
 
+        tabelaVagas.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY
+        );
+
+        tabelaVagas.setPlaceholder(
+                new Label("Nenhuma vaga cadastrada.")
+        );
+
         tabelaVagas.getSelectionModel()
                 .selectedItemProperty()
                 .addListener((observable, antigo, selecionado) -> {

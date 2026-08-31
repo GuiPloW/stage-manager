@@ -240,3 +240,25 @@
     -fx-text-fill: white;
     -fx-font-size: 12px;
 }
+
+/* =========================
+   STATUS DOS ESTÁGIOS
+   ========================= */
+
+.status-ativo {
+    -fx-text-fill: #15803d;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.status-finalizado {
+    -fx-text-fill: #2563eb;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.status-cancelado {
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
