@@ -262,3 +262,24 @@
     -fx-font-weight: bold;
     -fx-alignment: CENTER;
 }
+
+/* =========================
+   ACABAMENTO DAS TABELAS
+   ========================= */
+
+.table-view {
+    -fx-fixed-cell-size: 38px;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 13px;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #dbeafe;
+}
