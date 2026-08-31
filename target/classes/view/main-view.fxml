@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.com.guilherme.stagemanager.controller.MainController">
+
+    <left>
+        <VBox prefWidth="210"
+              spacing="10"
+              style="-fx-background-color: #1f2937;">
+
+            <padding>
+                <Insets top="25" right="15" bottom="25" left="15"/>
+            </padding>
+
+            <Label text="StageManager"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 22px;
+                          -fx-font-weight: bold;"/>
+
+            <Label text="Gestão de Estágios"
+                   style="-fx-text-fill: #9ca3af;
+                          -fx-font-size: 13px;"/>
+
+            <Separator/>
+
+            <Button text="🏠  Início"
+                    maxWidth="Infinity"
+                    onAction="#abrirInicio"/>
+
+            <Button text="🎓  Alunos"
+                    maxWidth="Infinity"
+                    onAction="#abrirAlunos"/>
+
+            <Button text="🏢  Empresas"
+                    maxWidth="Infinity"
+                    onAction="#abrirEmpresas"/>
+
+            <Button text="💼  Vagas"
+                    maxWidth="Infinity"
+                    onAction="#abrirVagas"/>
+
+            <Button text="📋  Estágios"
+                    maxWidth="Infinity"
+                    onAction="#abrirEstagios"/>
+
+            <Button text="⭐  Avaliações"
+                    maxWidth="Infinity"
+                    onAction="#abrirAvaliacoes"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="conteudoPrincipal"
+                   style="-fx-background-color: #f3f4f6;">
+
+            <VBox alignment="CENTER"
+                  spacing="10">
+
+                <Label text="StageManager"
+                       style="-fx-font-size: 32px;
+                              -fx-font-weight: bold;"/>
+
+                <Label text="Sistema de Gestão de Estágios"
+                       style="-fx-font-size: 16px;"/>
+
+                <Label text="Selecione uma opção no menu lateral."/>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

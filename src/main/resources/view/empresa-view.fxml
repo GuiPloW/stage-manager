@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.com.guilherme.stagemanager.controller.EmpresaController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Gestão de Empresas"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Cadastre, edite e consulte as empresas parceiras."/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Razão Social:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoRazaoSocial"
+                           promptText="Nome da empresa"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="CNPJ:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoCnpj"
+                           promptText="00.000.000/0000-00"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="E-mail:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoEmail"
+                           promptText="contato@empresa.com"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Telefone:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoTelefone"
+                           promptText="(61) 99999-9999"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Endereço:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoEndereco"
+                           promptText="Endereço da empresa"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="10">
+
+                <Button text="Salvar"
+                        onAction="#salvarEmpresa"/>
+
+                <Button text="Atualizar"
+                        onAction="#atualizarEmpresa"/>
+
+                <Button text="Excluir"
+                        onAction="#excluirEmpresa"/>
+
+                <Button text="Limpar"
+                        onAction="#limparCampos"/>
+
+            </HBox>
+
+            <TableView fx:id="tabelaEmpresas"
+                       prefHeight="320">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="60"/>
+
+                    <TableColumn fx:id="colRazaoSocial"
+                                 text="Razão Social"
+                                 prefWidth="220"/>
+
+                    <TableColumn fx:id="colCnpj"
+                                 text="CNPJ"
+                                 prefWidth="160"/>
+
+                    <TableColumn fx:id="colEmail"
+                                 text="E-mail"
+                                 prefWidth="220"/>
+
+                    <TableColumn fx:id="colTelefone"
+                                 text="Telefone"
+                                 prefWidth="140"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

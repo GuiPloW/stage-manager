@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.com.guilherme.stagemanager.controller.EstagioController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Gestão de Estágios"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Associe alunos às vagas e acompanhe o andamento dos estágios."/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Aluno:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="comboAluno"
+                          promptText="Selecione um aluno"
+                          prefWidth="280"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Vaga:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="comboVaga"
+                          promptText="Selecione uma vaga"
+                          prefWidth="280"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Data início:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="campoDataInicio"
+                            GridPane.rowIndex="2"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Data fim:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="campoDataFim"
+                            GridPane.rowIndex="3"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Status:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="comboStatus"
+                          promptText="Selecione o status"
+                          prefWidth="180"
+                          GridPane.rowIndex="4"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="10">
+
+                <Button text="Salvar"
+                        onAction="#salvarEstagio"/>
+
+                <Button text="Atualizar"
+                        onAction="#atualizarEstagio"/>
+
+                <Button text="Excluir"
+                        onAction="#excluirEstagio"/>
+
+                <Button text="Limpar"
+                        onAction="#limparCampos"/>
+
+            </HBox>
+
+            <TableView fx:id="tabelaEstagios"
+                       prefHeight="340">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="50"/>
+
+                    <TableColumn fx:id="colAluno"
+                                 text="Aluno"
+                                 prefWidth="170"/>
+
+                    <TableColumn fx:id="colVaga"
+                                 text="Vaga"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colEmpresa"
+                                 text="Empresa"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colDataInicio"
+                                 text="Início"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colDataFim"
+                                 text="Fim"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colStatus"
+                                 text="Status"
+                                 prefWidth="100"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

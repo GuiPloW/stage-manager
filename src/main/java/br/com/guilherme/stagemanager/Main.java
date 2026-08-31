@@ -10,16 +10,29 @@ import java.io.IOException;
 public class Main extends Application {
 
     @Override
-    public void start(Stage stage) throws IOException {
+    public void start(Stage stage)
+            throws IOException {
 
-        FXMLLoader loader = new FXMLLoader(
-                Main.class.getResource("/view/aluno-view.fxml")
-        );
+        FXMLLoader loader =
+                new FXMLLoader(
+                        Main.class.getResource(
+                                "/view/main-view.fxml"
+                        )
+                );
 
-        Scene scene = new Scene(loader.load(), 900, 650);
+        Scene scene =
+                new Scene(
+                        loader.load(),
+                        1100,
+                        700
+                );
 
-        stage.setTitle("StageManager - Gestão de Alunos");
+        stage.setTitle("StageManager");
         stage.setScene(scene);
+
+        stage.setMinWidth(950);
+        stage.setMinHeight(600);
+
         stage.show();
     }
 

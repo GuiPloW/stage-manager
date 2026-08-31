@@ -1,3 +1,13 @@
-br\com\guilherme\stagemanager\service\AlunoService.class
+br\com\guilherme\stagemanager\dao\EstagioDAO.class
+br\com\guilherme\stagemanager\service\VagaService.class
+br\com\guilherme\stagemanager\controller\MainController.class
+br\com\guilherme\stagemanager\service\EstagioService.class
 br\com\guilherme\stagemanager\controller\AlunoController.class
+br\com\guilherme\stagemanager\service\EmpresaService.class
+br\com\guilherme\stagemanager\service\AlunoService.class
+br\com\guilherme\stagemanager\controller\EmpresaController.class
+br\com\guilherme\stagemanager\controller\VagaController.class
+br\com\guilherme\stagemanager\controller\EstagioController.class
+br\com\guilherme\stagemanager\dao\VagaDAO.class
 br\com\guilherme\stagemanager\Main.class
+br\com\guilherme\stagemanager\dao\EmpresaDAO.class

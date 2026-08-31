@@ -1,0 +1,472 @@
+package br.com.guilherme.stagemanager.controller;
+
+import br.com.guilherme.stagemanager.model.Aluno;
+import br.com.guilherme.stagemanager.model.Estagio;
+import br.com.guilherme.stagemanager.model.Vaga;
+import br.com.guilherme.stagemanager.service.AlunoService;
+import br.com.guilherme.stagemanager.service.EstagioService;
+import br.com.guilherme.stagemanager.service.VagaService;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.util.List;
+
+public class EstagioController {
+
+    @FXML
+    private ComboBox<Aluno> comboAluno;
+
+    @FXML
+    private ComboBox<Vaga> comboVaga;
+
+    @FXML
+    private DatePicker campoDataInicio;
+
+    @FXML
+    private DatePicker campoDataFim;
+
+    @FXML
+    private ComboBox<String> comboStatus;
+
+    @FXML
+    private TableView<Estagio> tabelaEstagios;
+
+    @FXML
+    private TableColumn<Estagio, Long> colId;
+
+    @FXML
+    private TableColumn<Estagio, String> colAluno;
+
+    @FXML
+    private TableColumn<Estagio, String> colVaga;
+
+    @FXML
+    private TableColumn<Estagio, String> colEmpresa;
+
+    @FXML
+    private TableColumn<Estagio, LocalDate> colDataInicio;
+
+    @FXML
+    private TableColumn<Estagio, LocalDate> colDataFim;
+
+    @FXML
+    private TableColumn<Estagio, String> colStatus;
+
+    private final EstagioService estagioService = new EstagioService();
+    private final AlunoService alunoService = new AlunoService();
+    private final VagaService vagaService = new VagaService();
+
+    private Estagio estagioSelecionado;
+
+    @FXML
+    public void initialize() {
+
+        configurarTabela();
+        carregarStatus();
+        carregarAlunos();
+        carregarVagas();
+        carregarEstagios();
+
+        tabelaEstagios.getSelectionModel()
+                .selectedItemProperty()
+                .addListener((observable, antigo, selecionado) -> {
+
+                    if (selecionado != null) {
+                        preencherCampos(selecionado);
+                    }
+                });
+    }
+
+    private void configurarTabela() {
+
+        colId.setCellValueFactory(
+                new PropertyValueFactory<>("id")
+        );
+
+        colAluno.setCellValueFactory(
+                cellData -> new SimpleStringProperty(
+                        cellData.getValue()
+                                .getAluno()
+                                .getNome()
+                )
+        );
+
+        colVaga.setCellValueFactory(
+                cellData -> new SimpleStringProperty(
+                        cellData.getValue()
+                                .getVaga()
+                                .getTitulo()
+                )
+        );
+
+        colEmpresa.setCellValueFactory(
+                cellData -> new SimpleStringProperty(
+                        cellData.getValue()
+                                .getVaga()
+                                .getEmpresa()
+                                .getRazaoSocial()
+                )
+        );
+
+        colDataInicio.setCellValueFactory(
+                cellData -> new SimpleObjectProperty<>(
+                        cellData.getValue().getDataInicio()
+                )
+        );
+
+        colDataFim.setCellValueFactory(
+                cellData -> new SimpleObjectProperty<>(
+                        cellData.getValue().getDataFim()
+                )
+        );
+
+        colStatus.setCellValueFactory(
+                new PropertyValueFactory<>("status")
+        );
+    }
+
+    private void carregarStatus() {
+
+        comboStatus.setItems(
+                FXCollections.observableArrayList(
+                        "ATIVO",
+                        "FINALIZADO",
+                        "CANCELADO"
+                )
+        );
+    }
+
+    private void carregarAlunos() {
+
+        try {
+
+            List<Aluno> alunos =
+                    alunoService.listarTodos();
+
+            comboAluno.setItems(
+                    FXCollections.observableArrayList(alunos)
+            );
+
+        } catch (SQLException e) {
+
+            mostrarErro(
+                    "Erro ao carregar alunos",
+                    e.getMessage()
+            );
+        }
+    }
+
+    private void carregarVagas() {
+
+        try {
+
+            List<Vaga> vagas =
+                    vagaService.listarTodos();
+
+            comboVaga.setItems(
+                    FXCollections.observableArrayList(vagas)
+            );
+
+        } catch (SQLException e) {
+
+            mostrarErro(
+                    "Erro ao carregar vagas",
+                    e.getMessage()
+            );
+        }
+    }
+
+    private void carregarEstagios() {
+
+        try {
+
+            List<Estagio> estagios =
+                    estagioService.listarTodos();
+
+            tabelaEstagios.setItems(
+                    FXCollections.observableArrayList(estagios)
+            );
+
+        } catch (SQLException e) {
+
+            mostrarErro(
+                    "Erro ao carregar estágios",
+                    e.getMessage()
+            );
+        }
+    }
+
+    @FXML
+    private void salvarEstagio() {
+
+        try {
+
+            Estagio estagio = criarEstagioDosCampos();
+
+            estagioService.salvar(estagio);
+
+            mostrarInformacao(
+                    "Sucesso",
+                    "Estágio cadastrado com sucesso!"
+            );
+
+            limparCampos();
+            carregarEstagios();
+
+        } catch (IllegalArgumentException e) {
+
+            mostrarErro(
+                    "Dados inválidos",
+                    e.getMessage()
+            );
+
+        } catch (SQLException e) {
+
+            mostrarErro(
+                    "Erro ao cadastrar estágio",
+                    e.getMessage()
+            );
+        }
+    }
+
+    @FXML
+    private void atualizarEstagio() {
+
+        if (estagioSelecionado == null) {
+
+            mostrarErro(
+                    "Nenhum estágio selecionado",
+                    "Selecione um estágio na tabela."
+            );
+
+            return;
+        }
+
+        try {
+
+            Estagio dados = criarEstagioDosCampos();
+
+            estagioSelecionado.setAluno(
+                    dados.getAluno()
+            );
+
+            estagioSelecionado.setVaga(
+                    dados.getVaga()
+            );
+
+            estagioSelecionado.setDataInicio(
+                    dados.getDataInicio()
+            );
+
+            estagioSelecionado.setDataFim(
+                    dados.getDataFim()
+            );
+
+            estagioSelecionado.setStatus(
+                    dados.getStatus()
+            );
+
+            estagioService.atualizar(
+                    estagioSelecionado
+            );
+
+            mostrarInformacao(
+                    "Sucesso",
+                    "Estágio atualizado com sucesso!"
+            );
+
+            limparCampos();
+            carregarEstagios();
+
+        } catch (IllegalArgumentException e) {
+
+            mostrarErro(
+                    "Dados inválidos",
+                    e.getMessage()
+            );
+
+        } catch (SQLException e) {
+
+            mostrarErro(
+                    "Erro ao atualizar estágio",
+                    e.getMessage()
+            );
+        }
+    }
+
+    @FXML
+    private void excluirEstagio() {
+
+        if (estagioSelecionado == null) {
+
+            mostrarErro(
+                    "Nenhum estágio selecionado",
+                    "Selecione um estágio na tabela."
+            );
+
+            return;
+        }
+
+        Alert confirmacao =
+                new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmacao.setTitle("StageManager");
+        confirmacao.setHeaderText("Excluir estágio");
+
+        confirmacao.setContentText(
+                "Deseja realmente excluir o estágio de "
+                        + estagioSelecionado.getAluno().getNome()
+                        + "?"
+        );
+
+        confirmacao.showAndWait()
+                .ifPresent(resposta -> {
+
+                    if (resposta == ButtonType.OK) {
+
+                        try {
+
+                            estagioService.excluir(
+                                    estagioSelecionado.getId()
+                            );
+
+                            mostrarInformacao(
+                                    "Sucesso",
+                                    "Estágio excluído com sucesso!"
+                            );
+
+                            limparCampos();
+                            carregarEstagios();
+
+                        } catch (SQLException e) {
+
+                            mostrarErro(
+                                    "Erro ao excluir estágio",
+                                    e.getMessage()
+                            );
+                        }
+                    }
+                });
+    }
+
+    private Estagio criarEstagioDosCampos() {
+
+        Estagio estagio = new Estagio();
+
+        estagio.setAluno(
+                comboAluno.getValue()
+        );
+
+        estagio.setVaga(
+                comboVaga.getValue()
+        );
+
+        estagio.setDataInicio(
+                campoDataInicio.getValue()
+        );
+
+        estagio.setDataFim(
+                campoDataFim.getValue()
+        );
+
+        estagio.setStatus(
+                comboStatus.getValue()
+        );
+
+        return estagio;
+    }
+
+    private void preencherCampos(Estagio estagio) {
+
+        estagioSelecionado = estagio;
+
+        for (Aluno aluno : comboAluno.getItems()) {
+
+            if (aluno.getId()
+                    .equals(estagio.getAluno().getId())) {
+
+                comboAluno.setValue(aluno);
+                break;
+            }
+        }
+
+        for (Vaga vaga : comboVaga.getItems()) {
+
+            if (vaga.getId()
+                    .equals(estagio.getVaga().getId())) {
+
+                comboVaga.setValue(vaga);
+                break;
+            }
+        }
+
+        campoDataInicio.setValue(
+                estagio.getDataInicio()
+        );
+
+        campoDataFim.setValue(
+                estagio.getDataFim()
+        );
+
+        comboStatus.setValue(
+                estagio.getStatus()
+        );
+    }
+
+    @FXML
+    private void limparCampos() {
+
+        comboAluno.getSelectionModel()
+                .clearSelection();
+
+        comboVaga.getSelectionModel()
+                .clearSelection();
+
+        campoDataInicio.setValue(null);
+        campoDataFim.setValue(null);
+
+        comboStatus.getSelectionModel()
+                .clearSelection();
+
+        estagioSelecionado = null;
+
+        tabelaEstagios.getSelectionModel()
+                .clearSelection();
+    }
+
+    private void mostrarErro(
+            String titulo,
+            String mensagem
+    ) {
+
+        Alert alert =
+                new Alert(Alert.AlertType.ERROR);
+
+        alert.setTitle("StageManager");
+        alert.setHeaderText(titulo);
+        alert.setContentText(mensagem);
+
+        alert.showAndWait();
+    }
+
+    private void mostrarInformacao(
+            String titulo,
+            String mensagem
+    ) {
+
+        Alert alert =
+                new Alert(Alert.AlertType.INFORMATION);
+
+        alert.setTitle("StageManager");
+        alert.setHeaderText(titulo);
+        alert.setContentText(mensagem);
+
+        alert.showAndWait();
+    }
+}

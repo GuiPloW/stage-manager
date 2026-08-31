@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="br.com.guilherme.stagemanager.controller.VagaController">
+
+    <top>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="20" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Gestão de Vagas"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <Label text="Cadastre e gerencie vagas vinculadas às empresas parceiras."/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <GridPane hgap="10" vgap="10">
+
+                <Label text="Título:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoTitulo"
+                           promptText="Ex: Estágio em Java"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Descrição:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextArea fx:id="campoDescricao"
+                          promptText="Descrição da vaga"
+                          prefRowCount="3"
+                          GridPane.rowIndex="1"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Bolsa:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoBolsa"
+                           promptText="Ex: 1500.00"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Carga horária:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="campoCargaHoraria"
+                           promptText="Ex: 30"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Empresa:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="comboEmpresa"
+                          promptText="Selecione uma empresa"
+                          prefWidth="260"
+                          GridPane.rowIndex="4"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <HBox spacing="10">
+
+                <Button text="Salvar"
+                        onAction="#salvarVaga"/>
+
+                <Button text="Atualizar"
+                        onAction="#atualizarVaga"/>
+
+                <Button text="Excluir"
+                        onAction="#excluirVaga"/>
+
+                <Button text="Limpar"
+                        onAction="#limparCampos"/>
+
+            </HBox>
+
+            <TableView fx:id="tabelaVagas"
+                       prefHeight="320">
+
+                <columns>
+
+                    <TableColumn fx:id="colId"
+                                 text="ID"
+                                 prefWidth="60"/>
+
+                    <TableColumn fx:id="colTitulo"
+                                 text="Título"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colEmpresa"
+                                 text="Empresa"
+                                 prefWidth="200"/>
+
+                    <TableColumn fx:id="colBolsa"
+                                 text="Bolsa"
+                                 prefWidth="100"/>
+
+                    <TableColumn fx:id="colCargaHoraria"
+                                 text="Carga Horária"
+                                 prefWidth="120"/>
+
+                </columns>
+
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>
